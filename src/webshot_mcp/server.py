@@ -613,6 +613,16 @@ async def _take_screenshot_attempt(
             except Exception as e:
                 logger.warning(f"最终网络空闲超时，继续执行: {str(e)}")
             
+            # 步骤6：滚动回页面顶部，确保截图从顶部开始
+            logger.info("滚动回页面顶部，准备截图")
+            try:
+                await page.evaluate('() => window.scrollTo(0, 0)')
+                # 等待一小段时间让滚动完成
+                await page.wait_for_timeout(500)
+                logger.info("页面已滚动回顶部")
+            except Exception as e:
+                logger.warning(f"滚动回顶部失败: {str(e)}")
+            
             # 统一截图处理：Playwright 始终生成 PNG 格式
             # 然后通过 Pillow 处理格式转换、质量压缩和尺寸调整
             temp_png_path = output_path.with_suffix('.temp.png')
