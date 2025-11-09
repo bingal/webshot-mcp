@@ -1,10 +1,12 @@
-
-
 # webshot-mcp
 
 [中文文档](README_zh.md) | English
 
 A MCP (Model Context Protocol) server for generating web page screenshots, implemented with Playwright.
+
+<a href="https://glama.ai/mcp/servers/@bingal/webshot-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@bingal/webshot-mcp/badge" alt="Webshot MCP server" />
+</a>
 
 ## Features
 
